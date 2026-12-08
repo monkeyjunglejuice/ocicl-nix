@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796307004,
+        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "ocicl-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794576466,
+        "narHash": "sha256-BQwY7rwpndMWNRoQYeA8Gl012EtwX3YsaVUAU2oD4DU=",
+        "owner": "ocicl",
+        "repo": "ocicl",
+        "rev": "a8607c9b8c7bcc375d553cebd866b120022a23b3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ocicl",
+        "ref": "v2.21.0",
+        "repo": "ocicl",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "ocicl-src": "ocicl-src"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
