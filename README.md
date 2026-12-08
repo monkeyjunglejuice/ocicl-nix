@@ -16,10 +16,10 @@ It provides:
 
 The flake exports packages for:
 
-- `aarch64-darwin` (macOS / Apple Silicon)
-- `x86_64-darwin` (macOS / Intel)
-- `aarch64-linux` (Linux / ARM64)
-- `x86_64-linux` (Linux / x86-64)
+- `aarch64-darwin` (macOS / Apple Silicon) ✅ tested
+- `x86_64-darwin` (macOS / Intel)❓not tested
+- `aarch64-linux` (Linux / ARM64)❓not tested
+- `x86_64-linux` (Linux / x86-64)❓not tested
 
 Nix selects the package for the current system. The overlay uses the package set into which it is imported and needs no platform-specific configuration.
 
