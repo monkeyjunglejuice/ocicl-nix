@@ -29,15 +29,25 @@ Ocicl-managed Common Lisp systems are installed to writable project/user directo
 
 ## Versioning
 
-The initial upstream source is the official release `v2.21.0`. The package version is read from upstream `ocicl.asd`; there is no second version number to maintain in `package.nix`.
+The flake tracks official stable Ocicl releases. The package version is read from upstream `ocicl.asd`; there is no second version number to maintain in `package.nix`.
 
-To select GitHub's newest stable release and update `flake.lock`:
+A GitHub Actions workflow checks for new stable releases daily at 11:11 AM Singapore/Malaysia time (UTC+8). When a new release is available, it automatically updates `flake.nix` and `flake.lock` and commits the changes to the repository.
+
+Users referencing this repository as a flake input receive the latest packaged Ocicl release through their usual `nix flake update`.
+
+To synchronize a local checkout with the automatically updated repository:
+
+```sh
+git pull --ff-only
+```
+
+To select GitHub's newest stable release manually and update `flake.lock`:
 
 ```sh
 ./update-release
 ```
 
-The updater uses Bash, `curl`, and Nix. It modifies `flake.nix` and `flake.lock`. A plain `nix flake update` will not advance a fixed release tag.
+The updater uses Bash, `curl`, and Nix. It modifies `flake.nix` and `flake.lock` without requiring GitHub authentication.
 
 ## Test without installing
 
