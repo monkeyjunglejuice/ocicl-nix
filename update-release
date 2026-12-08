@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+release_url=$(curl -fsSL -o /dev/null -w '%{url_effective}' \
+  https://github.com/ocicl/ocicl/releases/latest)
+case "$release_url" in
+  https://github.com/ocicl/ocicl/releases/tag/v*)
+    tag=${release_url##*/}
+    ;;
+  *)
+    printf 'Unexpected GitHub release URL: %s\n' "$release_url" >&2
+    exit 1
+    ;;
+esac
+if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  printf 'Unexpected OCICL release tag: %s\n' "$tag" >&2
+  exit 1
+fi
+
+# Only the source reference changes. The package version comes from ocicl.asd.
+tmp_flake=$(mktemp ./flake.nix.XXXXXX)
+trap 'rm -f "$tmp_flake"' EXIT
+sed -E \
+  "s#(^[[:space:]]*url = \"github:ocicl/ocicl)/v[0-9]+\.[0-9]+\.[0-9]+\";#\\1/$tag\";#" \
+  flake.nix > "$tmp_flake"
+
+if cmp -s "$tmp_flake" flake.nix; then
+  printf 'OCICL is already at %s\n' "$tag"
+else
+  if ! grep -Fq "url = \"github:ocicl/ocicl/$tag\";" "$tmp_flake"; then
+    printf 'Could not update the OCICL source reference\n' >&2
+    exit 1
+  fi
+  mv "$tmp_flake" flake.nix
+  printf 'Updated OCICL source to %s\n' "$tag"
+fi
+
+nix flake update ocicl-src
