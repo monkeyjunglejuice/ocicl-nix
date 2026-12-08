@@ -1,0 +1,32 @@
+name: Update OCICL release
+
+on:
+  schedule:
+    - cron: "11 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Update OCICL
+        run: bash ./update-release
+
+      - name: Commit and push changes
+        run: |
+          git add flake.nix flake.lock
+
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Update OCICL release"
+
+            git push origin HEAD:main
+          fi
