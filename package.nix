@@ -63,7 +63,7 @@ stdenvNoCC.mkDerivation {
         '(defconstant +version+ "UNKNOWN")' \
         "(defconstant +version+ \"$runtimeVersion\")"
 
-    # Precompile the bundled ASDF for the same SBCL that builds OCICL.
+    # Precompile the bundled ASDF for the same SBCL that builds Ocicl.
     # Other SBCL versions can load its source instead.
     sbcl --no-userinit --non-interactive \
       --eval "

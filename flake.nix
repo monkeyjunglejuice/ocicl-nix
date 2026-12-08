@@ -1,5 +1,5 @@
 {
-  description = "OCICL packaged with Nix SBCL";
+  description = "Ocicl packaged with Nix SBCL";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

@@ -15,7 +15,7 @@ case "$release_url" in
     ;;
 esac
 if [[ ! $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  printf 'Unexpected OCICL release tag: %s\n' "$tag" >&2
+  printf 'Unexpected Ocicl release tag: %s\n' "$tag" >&2
   exit 1
 fi
 
@@ -27,14 +27,14 @@ sed -E \
   flake.nix > "$tmp_flake"
 
 if cmp -s "$tmp_flake" flake.nix; then
-  printf 'OCICL is already at %s\n' "$tag"
+  printf 'Ocicl is already at %s\n' "$tag"
 else
   if ! grep -Fq "url = \"github:ocicl/ocicl/$tag\";" "$tmp_flake"; then
-    printf 'Could not update the OCICL source reference\n' >&2
+    printf 'Could not update the Ocicl source reference\n' >&2
     exit 1
   fi
   mv "$tmp_flake" flake.nix
-  printf 'Updated OCICL source to %s\n' "$tag"
+  printf 'Updated Ocicl source to %s\n' "$tag"
 fi
 
 nix flake update ocicl-src
