@@ -23,7 +23,7 @@ The flake exports packages for:
 
 Nix selects the package for the current system. The overlay uses the package set into which it is imported and needs no platform-specific configuration.
 
-The executable, bundled ASDF, Lisp runtime, and templates are installed entirely in the Nix store. Running `ocicl setup` is not required.
+The executable, bundled ASDF, Lisp runtime, and templates are installed entirely in the Nix store. **Running `ocicl setup` is not required.**
 
 Ocicl-managed Common Lisp systems are installed to writable project/user directories.
 
