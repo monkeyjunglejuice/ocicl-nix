@@ -1,6 +1,19 @@
+# Nix Flake/Package for Ocicl
+
+Ocicl is a tool for Common Lisp development and modern alternative to Quicklisp.
+https://github.com/ocicl/ocicl
+
+It provides:
+- Package management: A modern alternative to quicklisp for ASDF system
+  distribution and management
+- Code linting: An integrated linter that checks your code for style issues,
+  common errors, and best practices
+- Project scaffolding: Template-based project creation to quickly start new
+  applications
+
 # ocicl-nix
 
-A standalone OCICL package built using the SBCL provided by Nixpkgs.
+A standalone Ocicl package built using the SBCL provided by Nixpkgs.
 The flake exports packages for:
 
 - `aarch64-darwin` (macOS / Apple Silicon)
@@ -16,7 +29,7 @@ The executable, bundled ASDF, Lisp runtime, and templates remain in the
 Nix store. There is no nix-darwin/NixOS module, additional SBCL launcher,
 or `ocicl setup` step.
 
-OCICL-managed Common Lisp systems are installed to writable project/user
+Ocicl-managed Common Lisp systems are installed to writable project/user
 directories.
 
 ## Versioning
@@ -64,7 +77,7 @@ in a user profile by Nix without importing the overlay.
 ## SBCL integration
 
 The package does not change the normal SBCL startup. The user chooses
-whether to load the runtime in `~/.sbclrc`. If OCICL is installed in the
+whether to load the runtime in `~/.sbclrc`. If Ocicl is installed in the
 NixOS or nix-darwin system profile:
 
 ```lisp
@@ -85,7 +98,7 @@ executable in a Nix user profile. The relative runtime location within
 the package does not change between macOS and Linux.
 
 The Nix build precompiles the included ASDF for the SBCL version used
-for building OCICL. Other SBCL versions can load the bundled ASDF
-source without writing FASLs to the Nix store. The OCICL executable's
+for building Ocicl. Other SBCL versions can load the bundled ASDF
+source without writing FASLs to the Nix store. The Ocicl executable's
 reported version is also embedded in the installed runtime at build
 time, without running `ocicl setup`.
